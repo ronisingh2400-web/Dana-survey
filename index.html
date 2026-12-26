@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#173c2c">
+    <meta name="description" content="DANA — Bihar ki mitti se, har ghar tak. An independent local food research project.">
+    <title>DANA — Har Ghar DANA</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23d7a84b' d='M25 3C12 14 11 28 25 46 39 28 38 14 25 3Z'/%3E%3Cpath stroke='%23173c2c' stroke-width='2' fill='none' d='M25 40V13m0 17-8-8m8 3 7-8'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="DANA home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4C11 15 11 28 24 45 37 28 37 15 24 4Z"/><path class="vein" d="M24 39V13m0 18-8-9m8 3 8-8"/></svg></span>
+        <span><strong>DANA</strong><small>Har Ghar DANA</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link" data-view="home" data-t="navHome">Home</button>
+        <button class="nav-link" data-view="survey" data-kind="consumer" data-t="navConsumer">Consumer survey</button>
+        <button class="nav-link" data-view="survey" data-kind="retailer" data-t="navRetailer">Retailer survey</button>
+        <button class="nav-link" data-view="admin" data-t="navAdmin">Research dashboard</button>
+      </nav>
+      <label class="language-picker"><span class="sr-only">Language</span><select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer class="footer">
+      <div class="footer-brand"><span class="grain">✳</span> DANA <span>·</span> Har Ghar DANA</div>
+      <p data-t="footer">Independent research into local food preferences in Bihar. Responses are anonymous and used only for research.</p>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
