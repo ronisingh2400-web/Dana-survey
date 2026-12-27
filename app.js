@@ -185,8 +185,8 @@ function optionLabel(option) {
     Price: "कीमत", Quality: "गुणवत्ता", Freshness: "ताज़गी", Packaging: "पैकेजिंग",
     Availability: "उपलब्धता", Trust: "भरोसा", Other: "अन्य",
     Yes: "हाँ", Maybe: "शायद", No: "नहीं",
-    Weekly: "साप्ताहिक", "Every 2–3 weeks": "हर 2–3 सप्ताह", Monthly: "मासिक",
-    "Every few months": "हर कुछ महीने", Rarely: "कभी-कभार"
+   Daily: "रोज़ाना", Weekly: "साप्ताहिक", "Every 2–3 weeks": "हर 2–3 सप्ताह", Monthly: "मासिक",
+    "Every few months": "हर कुछ महीने", Rarely: "कभी-कभार", Other: "अन्य",
   };
   return hindi[option] || option;
 }
@@ -716,7 +716,7 @@ function renderDashboard() {
 function filterMarkup() {
   const filters = activeFilters;
   const categoryOptions = categoryKeys.map(key => `<option value="${key}" ${filters.categories?.includes(key) ? "selected" : ""}>${esc(categoryName(key))}</option>`).join("");
-  const freq = ["Weekly", "Every 2–3 weeks", "Monthly", "Every few months", "Rarely"];
+  const freq = ["Daily", "Weekly", "Every 2–3 weeks", "Monthly", "Every few months", "Rarely", "other"];
   const yesNo = ["Yes", "Maybe", "No"];
   return `<div class="filters"><label>${esc(t("filterCategory"))}<select data-filter="categories" multiple size="3">${categoryOptions}</select></label>
   <label>${esc(t("filterType"))}<select data-filter="type"><option value="">${esc(t("all"))}</option><option value="consumer" ${filters.type === "consumer" ? "selected" : ""}>${esc(t("consumers"))}</option><option value="retailer" ${filters.type === "retailer" ? "selected" : ""}>${esc(t("retailers"))}</option></select></label>
