@@ -700,6 +700,16 @@ function renderDashboard() {
   app.querySelector('[data-action="clear"]').addEventListener("click", () => { activeFilters = {}; renderDashboard(); });
   app.querySelector('[data-action="excel"]').addEventListener("click", () => downloadWorkbook(filtered));
   app.querySelector('[data-action="word"]').addEventListener("click", () => downloadReport(filtered));
+   const wordBtn = app.querySelector('[data-action="word"]');
+  if (wordBtn && !app.querySelector('[data-action="ppt"]')) {
+    const pptBtn = document.createElement("button");
+    pptBtn.className = "btn btn-outline btn-small";
+    pptBtn.dataset.action = "ppt";
+    pptBtn.textContent = "Export PPT";
+    pptBtn.addEventListener("click", () => downloadPptReport(filtered));
+    wordBtn.after(pptBtn);
+  }
+  
   app.querySelector("#project-picker").addEventListener("change", async event => {
     selectedProjectId = event.currentTarget.value;
     try { await loadAdminData(); renderDashboard(); }
@@ -1042,6 +1052,29 @@ function saveDownload(blob, filename) {
 function downloadReport(rows) {
   saveDownload(wordBlob(rows), `DANA-research-report-${new Date().toISOString().slice(0,10)}.docx`);
 }
+function downloadPptReport(rows) {
+  const { consumers, retailers, categoryCount, ageCount } = reportData(rows);
+  const products = productCounts(consumers);
+  const problems = answerCounts(consumers, "problems");
+  const slideHtml = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'>
+    <head><meta charset='utf-8'><title>DANA Research Deck</title>
+    <style>
+      body { font-family: Arial, sans-serif; color: #173c2c; }
+      .slide { page-break-after: always; padding: 30px; border: 2px solid #173c2c; margin-bottom: 20px; }
+      h1 { color: #173c2c; font-size: 28px; } h2 { color: #2b5944; font-size: 22px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+      th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+      th { background: #173c2c; color: #fff; }
+    </style></head><body>
+    <div class="slide"><h1>DANA — Har Ghar DANA</h1><h2>Market Research Summary Deck</h2><p>Date: ${new Date().toLocaleDateString()} | Total Responses: ${rows.length} (Consumers: ${consumers.length}, Retailers: ${retailers.length})</p></div>
+    <div class="slide"><h2>1. Respondent Profile</h2><table><tr><th>Category</th><th>Count</th></tr>${Object.entries(categoryCount).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")}</table></div>
+    <div class="slide"><h2>2. Top Products & Key Problems</h2><table><tr><th>Top Products</th><th>Mentions</th></tr>${products.map(p=>`<tr><td>${esc(p.label)}</td><td>${p.value}</td></tr>`).join("")}</table><br><table><tr><th>Major Problems</th><th>Count</th></tr>${problems.map(p=>`<tr><td>${esc(p.label)}</td><td>${p.value}</td></tr>`).join("")}</table></div>
+    </body></html>`;
+  const blob = new Blob([slideHtml], { type: "application/vnd.ms-powerpoint" });
+  saveDownload(blob, `DANA-presentation-${new Date().toISOString().slice(0,10)}.ppt`);
+}
+
 
 async function initialize() {
   if (configured()) {
